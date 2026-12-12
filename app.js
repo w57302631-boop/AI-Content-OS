@@ -116,7 +116,7 @@ function generate(){
  $("#error").textContent="";
  if(topic.length<8){$("#error").textContent="Enter a topic with at least 8 characters.";return}
  if(!channels.length){$("#error").textContent="Select at least one output channel.";return}
- const ru=isRussian(topic); const pack={id:Date.now(),topic,audience,tone,created:new Date().toISOString(),items:channels.map(k=>({channel:k,label:({shorts:"YouTube Shorts",tiktok:"TikTok",telegram:"Telegram",instagram:"Instagram"}[k]),content:templates[k](topic,audience,tone,ru)}))};
+ const ru=isRussian(topic); const outputAudience=ru && /^beginner creators$/i.test(audience) ? "начинающие авторы контента" : audience; const pack={id:Date.now(),topic,audience,tone,created:new Date().toISOString(),items:channels.map(k=>({channel:k,label:({shorts:"YouTube Shorts",tiktok:"TikTok",telegram:"Telegram",instagram:"Instagram"}[k]),content:templates[k](topic,outputAudience,tone,ru)}))};
  latestPack=pack;renderResults(pack);toast("Content pack generated");
 }
 function renderResults(pack){
