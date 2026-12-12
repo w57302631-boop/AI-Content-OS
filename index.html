@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <title>DraftFlow — Content Workspace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">D</div><div><b>DraftFlow</b><small>CONTENT WORKSPACE</small></div></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-item active" data-view="studio"><span>✦</span> AI Studio</button>
+        <button class="nav-item" data-view="planner"><span>▦</span> Content planner</button>
+        <button class="nav-item" data-view="library"><span>▤</span> My library <i id="library-count">0</i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><span class="plan-dot"></span><b>Free workspace</b><p>Prototype mode · Local storage</p></div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+        <div class="profile"><div class="avatar">U</div><div><b>Your workspace</b><small>Local account</small></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="mobile-menu" id="mobile-menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">AI Studio</b></div><div class="top-actions"><span class="status"><i></i> Prototype</span></div></header>
+      <section class="view active" id="view-studio">
+        <div class="page-heading"><div><div class="eyebrow">CREATE & REPURPOSE</div><h1>Turn one idea into a content system.</h1><p>Build a coordinated set of content for your channels from one brief.</p></div><div class="heading-chip">✦ DraftFlow Studio</div></div>
+        <div class="studio-grid">
+          <section class="panel brief-panel">
+            <div class="panel-title"><div><span class="step">01</span><h2>Content brief</h2></div><span class="muted">Your starting point</span></div>
+            <label for="topic">What do you want to talk about?</label>
+            <textarea id="topic" rows="4" placeholder="Example: 5 practical ways to use AI to save time every day..."></textarea>
+            <div class="two-col">
+              <div><label for="audience">Target audience</label><input id="audience" value="Beginner creators" placeholder="Who is this for?"></div>
+              <div><label for="tone">Tone of voice</label><select id="tone"><option>Clear and practical</option><option>Friendly and conversational</option><option>Expert and authoritative</option><option>Bold and energetic</option></select></div>
+            </div>
+            <label>Choose output channels</label>
+            <div class="platforms">
+              <label class="platform selected"><input type="checkbox" value="shorts" checked><span class="platform-icon red">▶</span><span><b>YouTube Shorts</b><small>Vertical video script</small></span></label>
+              <label class="platform selected"><input type="checkbox" value="tiktok" checked><span class="platform-icon dark">♪</span><span><b>TikTok</b><small>Short-form script</small></span></label>
+              <label class="platform selected"><input type="checkbox" value="telegram" checked><span class="platform-icon blue">➤</span><span><b>Telegram</b><small>Channel post</small></span></label>
+              <label class="platform"><input type="checkbox" value="instagram"><span class="platform-icon pink">◎</span><span><b>Instagram</b><small>Caption and hook</small></span></label>
+            </div>
+            <div class="notice"><span>ⓘ</span><p><b>Prototype mode:</b> outputs are generated with local writing templates. No external AI service is called and no API key is needed.</p></div>
+            <button class="primary-btn" id="generate">✦ Generate content pack <span>→</span></button>
+            <p class="form-error" id="error" role="alert"></p>
+          </section>
+          <section class="panel output-panel">
+            <div class="panel-title"><div><span class="step">02</span><h2>Your content pack</h2></div><span class="muted" id="output-count">Waiting for brief</span></div>
+            <div id="empty-state" class="empty-state"><div class="empty-icon">✧</div><h3>Your next idea starts here</h3><p>Fill in the brief and generate a coordinated content pack for your selected channels.</p><div class="empty-hint">✦ One idea · Multiple formats · One workspace</div></div>
+            <div id="results" class="results hidden"></div>
+          </section>
+        </div>
+        <div class="bottom-note">DraftFlow is an early prototype. Content is stored in this browser only.</div>
+      </section>
+      <section class="view" id="view-planner">
+        <div class="page-heading"><div><div class="eyebrow">PUBLISH CONSISTENTLY</div><h1>Content planner</h1><p>Keep your next ideas and drafts in one place.</p></div></div>
+        <div class="panel"><div class="panel-title"><div><span class="step">03</span><h2>Saved content</h2></div><button class="secondary-btn" data-go="library">Open library →</button></div><div id="planner-list" class="saved-list"></div></div>
+      </section>
+      <section class="view" id="view-library">
+        <div class="page-heading"><div><div class="eyebrow">YOUR CONTENT ASSETS</div><h1>My library</h1><p>Generated packs saved in this browser.</p></div></div>
+        <div id="library-list" class="saved-list"></div>
+      </section>
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><div class="eyebrow">WORKSPACE</div><h1>Settings</h1><p>Prototype configuration and data controls.</p></div></div>
+        <div class="panel settings-panel"><h2>Local workspace</h2><p>Your saved packs are kept in this browser using local storage. They are not synced to a server.</p><button class="danger-btn" id="clear-data">Delete all local content</button><p class="muted" id="settings-message"></p></div>
+        <div class="panel settings-panel"><h2>AI provider integration</h2><p>Real model integration is not active in this prototype. The production version will use a secure server-side provider adapter so API keys are never exposed in the browser.</p><span class="tag">Planned · Not connected</span></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
