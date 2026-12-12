@@ -1,6 +1,6 @@
 # Deployment
 
-The static DraftFlow prototype is deployed with GitHub Actions to GitHub Pages.
+The static DraftFlow prototype is configured for deployment with GitHub Actions to GitHub Pages. It is not live until the workflow completes successfully.
 
 Workflow: `.github/workflows/pages.yml`
 
