@@ -4,16 +4,16 @@ const KEY = "draftflow_packs_v1";
 let latestPack = null;
 function isRussian(text){return /[А-Яа-яЁё]/.test(text)}
 function hook(topic,ru){
- return ru ? \`Не усложняйте \${topic.toLowerCase()}. Начните с этого.\` : \`Stop overcomplicating \${topic.toLowerCase()}. Start with this.\`;
+ return ru ? `Не усложняйте ${topic.toLowerCase()}. Начните с этого.` : `Stop overcomplicating ${topic.toLowerCase()}. Start with this.`;
 }
 function titleCase(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 const templates = {
  shorts: (topic,audience,tone,ru) => ru
- ? \`ЗАЦЕПКА (0–3 сек)
-\${hook(topic,true)}
+ ? `ЗАЦЕПКА (0–3 сек)
+${hook(topic,true)}
 
 ОСНОВНАЯ ЧАСТЬ (3–25 сек)
-Если вы \${audience.toLowerCase()}, вот практичный способ разобраться с темой «\${topic}».
+Если вы ${audience.toLowerCase()}, вот практичный способ разобраться с темой «${topic}».
 
 1. Сформулируйте одну конкретную цель.
 2. Уберите лишние действия и сосредоточьтесь на главном.
@@ -25,12 +25,12 @@ const templates = {
 ВИЗУАЛЬНЫЕ ЗАМЕТКИ
 • Начните с крупного текста на экране.
 • Покажите отдельный визуальный акцент для каждого пункта.
-• Завершите предложением сохранить ролик или подписаться.\`
- : \`HOOK (0–3 sec)
-\${hook(topic,false)}
+• Завершите предложением сохранить ролик или подписаться.`
+ : `HOOK (0–3 sec)
+${hook(topic,false)}
 
 MAIN (3–25 sec)
-If you're \${audience.toLowerCase()}, here's a practical way to approach \${topic.toLowerCase()}.
+If you're ${audience.toLowerCase()}, here's a practical way to approach ${topic.toLowerCase()}.
 
 1. Start with one clear goal.
 2. Remove unnecessary steps and focus on what creates a result.
@@ -42,32 +42,32 @@ Save this idea and try it today.
 VISUAL NOTES
 • Open with large on-screen hook text.
 • Use one visual change for each key point.
-• End with a simple save/follow prompt.\`,
+• End with a simple save/follow prompt.`,
  tiktok: (topic,audience,tone,ru) => ru
- ? \`ТЕКСТ В НАЧАЛЕ
-\${hook(topic,true)}
+ ? `ТЕКСТ В НАЧАЛЕ
+${hook(topic,true)}
 
 ТЕКСТ НА ЭКРАНЕ / ОЗВУЧКА
-Многие \${audience.toLowerCase()} unnecessarily усложняют этот процесс.
+Многие ${audience.toLowerCase()} unnecessarily усложняют этот процесс.
 Начните с простого: выберите один результат, сделайте первый полезный шаг и оцените, что получилось.
 Не добавляйте сложные инструменты, пока не проверили базовый подход.
 
 ПРИЗЫВ К ДЕЙСТВИЮ
-Подпишитесь — здесь больше практических советов.\`.replace("unnecessarily усложняют","часто слишком усложняют")
- : \`OPENING TEXT
-\${hook(topic,false)}
+Подпишитесь — здесь больше практических советов.`.replace("unnecessarily усложняют","часто слишком усложняют")
+ : `OPENING TEXT
+${hook(topic,false)}
 
 VOICEOVER / ON-SCREEN TEXT
-A lot of \${audience.toLowerCase()} make this harder than it needs to be.
-The useful starting point for \${topic.toLowerCase()} is simple: choose one outcome, take the smallest useful action, then measure the result.
+A lot of ${audience.toLowerCase()} make this harder than it needs to be.
+The useful starting point for ${topic.toLowerCase()} is simple: choose one outcome, take the smallest useful action, then measure the result.
 Don't add complexity before you've tested the basics.
 
 CTA
-Follow for more practical workflows.\`,
+Follow for more practical workflows.`,
  telegram: (topic,audience,tone,ru) => ru
- ? \`⚡ \${titleCase(topic)}
+ ? `⚡ ${titleCase(topic)}
 
-Если вы \${audience.toLowerCase()}, начните с простого подхода.
+Если вы ${audience.toLowerCase()}, начните с простого подхода.
 
 Не пытайтесь сделать всё сразу. Выберите конкретную цель, разделите её на несколько понятных шагов и проверьте результат на практике.
 
@@ -76,10 +76,10 @@ Follow for more practical workflows.\`,
 2. Выберите самый простой способ.
 3. Протестируйте его и отметьте, что нужно улучшить.
 
-Сохраните пост, чтобы вернуться к нему позже.\`
- : \`⚡ \${titleCase(topic)}
+Сохраните пост, чтобы вернуться к нему позже.`
+ : `⚡ ${titleCase(topic)}
 
-If you're \${audience.toLowerCase()}, here's a practical starting point.
+If you're ${audience.toLowerCase()}, here's a practical starting point.
 
 The key is to avoid trying to do everything at once. Pick one clear outcome, break it into a few manageable steps, and test the process in real conditions.
 
@@ -88,22 +88,22 @@ What to do next:
 2. Choose the simplest method.
 3. Try it and note what needs improvement.
 
-Save this post so you can return to the idea later.\`,
+Save this post so you can return to the idea later.`,
  instagram: (topic,audience,tone,ru) => ru
- ? \`\${hook(topic,true)}
+ ? `${hook(topic,true)}
 
-Практический совет для аудитории «\${audience}»: начните с чёткой цели, повторяемого процесса и регулярной проверки результата.
+Практический совет для аудитории «${audience}»: начните с чёткой цели, повторяемого процесса и регулярной проверки результата.
 
 Сохраните публикацию и отправьте тому, кому пригодится этот подход.
 
-#созданиеконтента #контент #ии #продуктивность\`
- : \`\${hook(topic,false)}
+#созданиеконтента #контент #ии #продуктивность`
+ : `${hook(topic,false)}
 
-A practical reminder for \${audience.toLowerCase()}: progress comes from a clear goal, a repeatable process, and consistent testing.
+A practical reminder for ${audience.toLowerCase()}: progress comes from a clear goal, a repeatable process, and consistent testing.
 
 Save this for later and share it with someone who needs a simpler workflow.
 
-#contentcreation #creatorworkflow #digitaltools #productivity\`
+#contentcreation #creatorworkflow #digitaltools #productivity`
 };
 function readPacks(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}}
 function writePacks(p){localStorage.setItem(KEY,JSON.stringify(p));updateCount()}
